@@ -1,6 +1,7 @@
 # 我的书签 - 新标签页书签管理器
 
 一个使用 React 18 + TypeScript + Vite + Tailwind CSS + dnd-kit 构建的 Chrome 扩展，接管浏览器新标签页，提供纯粹的拖拽式书签管理体验。
+<img width="1256" height="750" alt="image" src="https://github.com/user-attachments/assets/00a5757e-1a17-41ca-9d5f-b2a0bc8497dc" />
 
 ## 技术栈
 
