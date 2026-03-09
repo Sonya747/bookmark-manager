@@ -1,6 +1,7 @@
 import React from 'react';
 import { useBookmarks } from './hooks/useBookmarks';
-import { BookmarkTree } from './components/BookmarkTree';
+import { BookmarkTree } from './components/BookMarkTree/BookmarkTree';
+import Shortcuts from './components/Shortcuts';
 
 const App: React.FC = () => {
   const { tree, loading, error, moveBookmark } = useBookmarks();
@@ -14,16 +15,21 @@ const App: React.FC = () => {
         </span>
       </header>
 
-      <main className="flex-1 overflow-auto px-6 py-4">
-        {loading && (
-          <div className="text-slate-400 text-sm">正在加载书签…</div>
-        )}
-        {error && (
-          <div className="text-red-400 text-sm">加载书签失败：{error}</div>
-        )}
-        {!loading && !error && tree && tree.length > 0 && (
-          <BookmarkTree tree={tree} onMove={moveBookmark} />
-        )}
+      <main className="flex flex-col flex-1 overflow-auto px-6 py-4">
+        <div>
+          <Shortcuts />
+        </div>
+        <div className="flex-1">
+          {loading && (
+            <div className="text-slate-400 text-sm">正在加载书签…</div>
+          )}
+          {error && (
+            <div className="text-red-400 text-sm">加载书签失败：{error}</div>
+          )}
+          {!loading && !error && tree && tree.length > 0 && (
+            <BookmarkTree tree={tree} onMove={moveBookmark} />
+          )}
+        </div>
       </main>
     </div>
   );

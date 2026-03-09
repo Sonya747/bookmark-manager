@@ -20,11 +20,82 @@ export function useBookmarks(): UseBookmarksResult {
   const [tree, setTree] = useState<BookmarkNode[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // 2. 环境判断
+  const isExtension = typeof chrome !== 'undefined' && chrome.bookmarks;
+
+
+  // const fetchTree = useCallback(() => {
+  //   setLoading(true);
+  //   setError(null);
+
+  //   try {
+  //     chrome.bookmarks.getTree((nodes) => {
+  //       const lastError = chrome.runtime.lastError;
+  //       if (lastError) {
+  //         setError(lastError.message ?? 'Unknown error');
+  //         setLoading(false);
+  //         return;
+  //       }
+  //       setTree(getRootTree(nodes));
+  //       setLoading(false);
+  //     });
+  //   } catch (e: any) {
+  //     setError(e?.message ?? String(e));
+  //     setLoading(false);
+  //   }
+  // }, []);
 
   const fetchTree = useCallback(() => {
     setLoading(true);
     setError(null);
 
+    // 1. 定义测试数据 (模拟 chrome.bookmarks.getTree 的返回结构)
+    const MOCK_DATA: chrome.bookmarks.BookmarkTreeNode[] = [
+      {
+        id: '0',
+        title: 'Root',
+        children: [
+          {
+            id: '1',
+            title: '书签栏',
+            children: [
+              { id: '101', title: 'GitHub', url: 'https://github.com' },
+              { id: '102', title: 'React Docs', url: 'https://react.dev' },
+              {
+                id: '103',
+                title: '学习资料',
+                children: [
+                  { id: '1031', title: 'MDN Web Docs', url: 'https://developer.mozilla.org' }
+                ]
+              }
+            ]
+          },
+          {
+            id: '2',
+            title: '其他书签',
+            children: [
+              { id: '201', title: 'Bilibili', url: 'https://bilibili.com' }
+            ]
+          }
+        ]
+      }
+    ];
+
+
+    if (!isExtension) {
+      // --- 开发/测试环境逻辑 ---
+      console.warn('当前不在插件环境，正在加载 Mock 测试数据...');
+
+      const timer = setTimeout(() => {
+        setTree(getRootTree(MOCK_DATA));
+        console.log('MOCK_DATA', getRootTree(MOCK_DATA));
+        setLoading(false);
+      }, 600); // 模拟 600ms 网络/读取延迟
+
+      return () => clearTimeout(timer);
+    }
+
+    // --- 真实插件环境逻辑 ---
     try {
       chrome.bookmarks.getTree((nodes) => {
         const lastError = chrome.runtime.lastError;
@@ -40,8 +111,7 @@ export function useBookmarks(): UseBookmarksResult {
       setError(e?.message ?? String(e));
       setLoading(false);
     }
-  }, []);
-
+  }, [getRootTree]);
   const refresh = useCallback(() => {
     fetchTree();
   }, [fetchTree]);
@@ -52,6 +122,8 @@ export function useBookmarks(): UseBookmarksResult {
     const handleChange = () => {
       fetchTree();
     };
+
+    if (!isExtension) return;
 
     chrome.bookmarks.onCreated.addListener(handleChange);
     chrome.bookmarks.onRemoved.addListener(handleChange);
