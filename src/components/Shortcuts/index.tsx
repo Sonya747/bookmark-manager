@@ -40,7 +40,7 @@ const Shortcuts: React.FC = () => {
           className="group flex flex-col items-center space-y-2 no-underline"
         >
           {/* 圆形图标容器 */}
-          <div className="w-12 h-12 bg-gray-100 dark:bg-zinc-800 rounded-full flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-zinc-700 transition-colors">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-app-fg/10 transition-colors group-hover:bg-app-fg/15">
             <img
               src={getFaviconUrl(site.url)}
               alt=""
@@ -49,7 +49,7 @@ const Shortcuts: React.FC = () => {
             />
           </div>
           {/* 标题 */}
-          <span className="text-xs text-gray-700 dark:text-zinc-300 w-20 truncate text-center">
+          <span className="w-20 truncate text-center text-xs text-app-fg">
             {site.title}
           </span>
         </a>
@@ -57,10 +57,10 @@ const Shortcuts: React.FC = () => {
       
       {/* “添加快捷方式” 按钮示例 */}
       <button className="group flex flex-col items-center space-y-2">
-        <div className="w-12 h-12 bg-gray-100 dark:bg-zinc-800 rounded-full flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-zinc-700">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-app-fg/10 group-hover:bg-app-fg/15">
           <span className="text-xl font-light">+</span>
         </div>
-        <span className="text-xs text-gray-700 dark:text-zinc-300">添加快捷方式</span>
+        <span className="text-xs text-app-fg">添加快捷方式</span>
       </button>
     </div>
   );

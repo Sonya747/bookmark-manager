@@ -43,9 +43,9 @@ export const TreeRow: React.FC<TreeRowProps> = ({ item, isDragging }) => {
     <div
       ref={setNodeRef}
       style={style}
-      className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-sm cursor-grab select-none ${isDragging
-        ? 'bg-slate-800/80 ring-1 ring-slate-500'
-        : 'hover:bg-slate-800/70'
+      className={`flex cursor-grab select-none items-center gap-2 rounded-md px-2 py-1.5 text-sm ${isDragging
+        ? 'bg-app-fg/15 ring-1 ring-app-border'
+        : 'hover:bg-app-fg/10'
         }`}
       {...attributes}
       {...listeners}
@@ -55,19 +55,19 @@ export const TreeRow: React.FC<TreeRowProps> = ({ item, isDragging }) => {
         className="flex items-center gap-2 flex-1"
       >
         {isFolder ? (
-          <FolderIcon className="w-4 h-4 text-amber-400 shrink-0" />
+          <FolderIcon className="h-4 w-4 shrink-0 text-app-accent" />
         ) : faviconUrl ? (
           <img
             src={faviconUrl}
             alt=""
-            className="w-4 h-4 rounded-sm bg-slate-800 shrink-0"
+            className="h-4 w-4 shrink-0 rounded-sm bg-app-border"
           />
         ) : (
-          <div className="w-4 h-4 rounded-sm bg-slate-700 shrink-0" />
+          <div className="h-4 w-4 shrink-0 rounded-sm bg-app-fg/25" />
         )}
 
         <span
-          className={`truncate ${isFolder ? 'text-slate-100 font-medium' : 'text-slate-200'
+          className={`truncate ${isFolder ? 'font-medium text-app-title' : 'text-app-fg'
             }`}
           title={node.title || node.url || ''}
         >
@@ -75,7 +75,7 @@ export const TreeRow: React.FC<TreeRowProps> = ({ item, isDragging }) => {
         </span>
 
         {!isFolder && node.url && (
-          <span className="ml-2 text-[10px] text-slate-500 truncate max-w-[200px]">
+          <span className="ml-2 max-w-[200px] truncate text-[10px] text-app-fg/50">
             {node.url}
           </span>
         )}

@@ -29,7 +29,7 @@ export const FolderCardBody = ({
       className={
         "min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-2 custom-scrollbar " +
         (isOver
-          ? "bg-blue-50/90 ring-2 ring-inset ring-blue-400 dark:bg-blue-950/40 dark:ring-blue-500"
+          ? "bg-app-accent/15 ring-2 ring-inset ring-app-accent"
           : "")
       }
     >

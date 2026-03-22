@@ -357,18 +357,18 @@ export const BookmarkGrid: React.FC<BookmarkTreeProps> = ({ tree, onMove }) => {
         }}
       >
         {activeGridCard ? (
-          <div className="flex h-48 w-64 flex-col overflow-hidden rounded-xl border border-blue-500 bg-white shadow-xl dark:border-blue-400 dark:bg-zinc-900">
-            <div className="shrink-0 border-b border-zinc-200 p-3 text-sm font-bold dark:border-zinc-800">
+          <div className="flex h-48 w-64 flex-col overflow-hidden rounded-xl border border-app-accent bg-app-card shadow-xl">
+            <div className="shrink-0 border-b border-app-border p-3 text-sm font-bold text-app-title">
               {gridCardTitle(activeGridCard)}
             </div>
-            <div className="flex-1 bg-zinc-50 p-2 text-xs text-zinc-500 dark:bg-zinc-950 dark:text-zinc-400">
+            <div className="flex-1 bg-app-fg/5 p-2 text-xs text-app-fg/70">
               {activeGridCard.kind === 'folder'
                 ? `${activeGridCard.node.children?.length ?? 0} 项`
                 : `${activeGridCard.items.length} 个链接`}
             </div>
           </div>
         ) : activeDrag ? (
-          <div className="w-64 rounded border border-blue-500 bg-white p-2 shadow-xl dark:border-blue-400 dark:bg-zinc-900">
+          <div className="w-64 rounded border border-app-accent bg-app-card p-2 shadow-xl">
             <BookmarkRowOverlay node={activeDrag.node} depth={activeDrag.depth} />
           </div>
         ) : null}

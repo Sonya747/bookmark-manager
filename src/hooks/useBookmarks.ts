@@ -45,8 +45,11 @@ export function useBookmarks(): UseBookmarksResult {
   //   }
   // }, []);
 
-  const fetchTree = useCallback(() => {
-    setLoading(true);
+  const fetchTree = useCallback((options?: { background?: boolean }) => {
+    const background = options?.background === true;
+    if (!background) {
+      setLoading(true);
+    }
     setError(null);
 
     // 1. 定义测试数据 (模拟 chrome.bookmarks.getTree 的返回结构)
@@ -84,13 +87,18 @@ export function useBookmarks(): UseBookmarksResult {
 
     if (!isExtension) {
       // --- 开发/测试环境逻辑 ---
-      console.warn('当前不在插件环境，正在加载 Mock 测试数据...');
+      if (!background) {
+        console.warn('当前不在插件环境，正在加载 Mock 测试数据...');
+      }
 
+      const delay = background ? 0 : 600;
       const timer = setTimeout(() => {
         setTree(getRootTree(MOCK_DATA));
-        console.log('MOCK_DATA', getRootTree(MOCK_DATA));
+        if (!background) {
+          console.log('MOCK_DATA', getRootTree(MOCK_DATA));
+        }
         setLoading(false);
-      }, 600); // 模拟 600ms 网络/读取延迟
+      }, delay);
 
       return () => clearTimeout(timer);
     }
@@ -120,7 +128,7 @@ export function useBookmarks(): UseBookmarksResult {
     fetchTree();
 
     const handleChange = () => {
-      fetchTree();
+      fetchTree({ background: true });
     };
 
     if (!isExtension) return;

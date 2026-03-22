@@ -11,7 +11,7 @@ export function BookmarkRowContent({ node }: { node: chrome.bookmarks.BookmarkTr
   return (
     <>
       {isFolder ? (
-        <FolderIcon className="w-4 h-4 text-amber-400 shrink-0" />
+        <FolderIcon className="h-4 w-4 shrink-0 text-app-accent" />
       ) : (
         <img
           src={`chrome-extension://${chrome.runtime?.id}/_favicon/?pageUrl=${encodeURIComponent(node.url || "")}&size=32`}
@@ -19,13 +19,13 @@ export function BookmarkRowContent({ node }: { node: chrome.bookmarks.BookmarkTr
           className="w-4 h-4 shrink-0"
         />
       )}
-      <span className="text-sm truncate dark:text-zinc-300">{node.title}</span>
+      <span className="truncate text-sm text-app-fg">{node.title}</span>
     </>
   );
 }
 
 const rowClassName =
-  "flex items-center gap-2 p-2 hover:bg-white dark:hover:bg-zinc-800 rounded cursor-grab active:cursor-grabbing group";
+  "group flex cursor-grab items-center gap-2 rounded p-2 hover:bg-app-fg/10 active:cursor-grabbing";
 
 export const BookmarkRow = ({
   node,
