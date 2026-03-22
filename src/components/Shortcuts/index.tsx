@@ -28,7 +28,7 @@ const Shortcuts: React.FC = () => {
 
   // 构建获取 Favicon 的特殊 URL
   const getFaviconUrl = (url: string) => {
-    return isExtension ? `chrome-extension://${chrome.runtime.id}/_favicon/?pageUrl=${encodeURIComponent(url)}&size=32` : '';
+    return isExtension ? `chrome-extension://${chrome.runtime?.id}/_favicon/?pageUrl=${encodeURIComponent(url)}&size=32` : '';
   };
 
   return (
