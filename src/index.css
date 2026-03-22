@@ -2,6 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+/**
+ * 主题色：默认亮色；prefers-color-scheme: dark 时覆盖为深色（跟随系统）
+ * --app-bg 背景 --app-card 卡片 --app-accent 标注 --app-title 标题 --app-fg 文字 --app-border 边框
+ */
+:root {
+  --app-bg: 241 245 249;
+  --app-card: 255 255 255;
+  --app-accent: 37 99 235;
+  --app-title: 15 23 42;
+  --app-fg: 51 65 85;
+  --app-border: 226 232 240;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-bg: 2 6 23;
+    --app-card: 24 24 27;
+    --app-accent: 96 165 250;
+    --app-title: 248 250 252;
+    --app-fg: 203 213 225;
+    --app-border: 39 39 42;
+  }
+}
+
 html,
 body,
 #root {
@@ -9,6 +33,5 @@ body,
 }
 
 body {
-  @apply bg-slate-950 text-slate-50 antialiased;
+  @apply bg-app-bg text-app-fg antialiased;
 }
-

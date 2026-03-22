@@ -7,10 +7,10 @@ const App: React.FC = () => {
   const { tree, loading, error, moveBookmark } = useBookmarks();
 
   return (
-    <div className="min-h-screen dark:bg-slate-950 text-slate-50 flex flex-col">
-      <header className="px-8 pt-6 pb-4 border-b border-slate-800 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">我的书签</h1>
-        <span className="text-xs text-slate-400">
+    <div className="flex min-h-screen flex-col bg-app-bg">
+      <header className="flex items-center justify-between border-b border-app-border px-8 pb-4 pt-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-app-title">我的书签</h1>
+        <span className="text-xs text-app-fg/60">
           拖拽书签和文件夹进行排序和移动
         </span>
       </header>
@@ -21,7 +21,7 @@ const App: React.FC = () => {
         </div>
         <div className="flex-1">
           {loading && (
-            <div className="text-slate-400 text-sm">正在加载书签…</div>
+            <div className="text-sm text-app-fg/60">正在加载书签…</div>
           )}
           {error && (
             <div className="text-red-400 text-sm">加载书签失败：{error}</div>
