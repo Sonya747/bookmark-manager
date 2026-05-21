@@ -6,6 +6,20 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { FolderIcon } from "./FolderIcon";
 
+function faviconSrc(url: string): string {
+  const hasExtensionFavicon =
+    typeof chrome !== 'undefined' && !!chrome.runtime && !!chrome.runtime.id;
+  if (hasExtensionFavicon) {
+    return `chrome-extension://${chrome.runtime.id}/_favicon/?pageUrl=${encodeURIComponent(url)}&size=32`;
+  }
+  try {
+    const host = new URL(url).hostname;
+    return `https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(host)}`;
+  } catch {
+    return '';
+  }
+}
+
 export function BookmarkRowContent({ node }: { node: chrome.bookmarks.BookmarkTreeNode }) {
   const isFolder = !node.url;
   return (
@@ -14,7 +28,7 @@ export function BookmarkRowContent({ node }: { node: chrome.bookmarks.BookmarkTr
         <FolderIcon className="h-4 w-4 shrink-0 text-app-accent" />
       ) : (
         <img
-          src={`chrome-extension://${chrome.runtime?.id}/_favicon/?pageUrl=${encodeURIComponent(node.url || "")}&size=32`}
+          src={faviconSrc(node.url || '')}
           alt=""
           className="w-4 h-4 shrink-0"
         />
